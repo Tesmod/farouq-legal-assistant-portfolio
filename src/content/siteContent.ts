@@ -72,14 +72,15 @@ export const credentials = {
     verifyUrl: "#", // [REPLACE] link to your credential / badge page
   },
   clio: {
-    name: "Clio Certification",
-    status: "In progress" as const,
-    progress: 60, // percent complete
-    expected: "[MONTH YEAR]", // [REPLACE]
+    name: "Clio Certified",
+    status: "Certified" as const,
+    issued: "[REPLACE: Month Year]",
+    summary: "I manage matters, calendars, documents, time entries and billing in Clio.",
+    verifyUrl: "#", // [REPLACE] link to your Clio credential
   },
   tools: [
     "PracticePanther",
-    "Clio (learning)",
+    "Clio",
     "Microsoft 365",
     "Google Workspace",
     "Zoom",

@@ -7,7 +7,7 @@ export function Credentials() {
   const { practicePanther: pp, clio } = credentials;
   return (
     <Section id="credentials" docket="FILE 02 / CREDENTIALS" tone="ink" labelledBy="cred-title">
-      <Reveal><h2 id="cred-title" className="max-w-2xl text-[clamp(2rem,3vw+1rem,3.25rem)]">Certified where it counts. <em className="text-gold">Honest</em> about what is next.</h2></Reveal>
+      <Reveal><h2 id="cred-title" className="max-w-2xl text-[clamp(2rem,3vw+1rem,3.25rem)]">Certified in the tools <em className="text-gold">your practice</em> runs on.</h2></Reveal>
       <div className="mt-12 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
         <Reveal>
           <article className={`${card} grid h-full gap-6 bg-raised p-7 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-center`}>
@@ -27,21 +27,25 @@ export function Credentials() {
           </article>
         </Reveal>
         <Reveal delay={0.08}>
-          <article className="notch h-full border border-dashed border-gold/60 bg-ink p-7">
+          <article className={`${card} h-full bg-raised p-7`}>
             <div className="flex items-center gap-4">
-              <div className="grid h-24 w-24 shrink-0 rotate-2 place-items-center rounded-full border-2 border-dashed border-mist/60 text-center">
-                <span className="docket text-[9px] leading-tight text-mist">Clio<br />pending</span>
-              </div>
+              <Stamp rotate={3}>
+                <div className="grid h-24 w-24 shrink-0 place-items-center rounded-full border-2 border-gold p-1 text-gold">
+                  <div className="grid h-full w-full place-items-center rounded-full border border-gold text-center">
+                    <span className="font-display text-base italic leading-tight">Clio<br /><span className="docket text-[9px] not-italic">Certified</span></span>
+                  </div>
+                </div>
+              </Stamp>
               <div className="min-w-0">
-                <p className="docket inline-block border border-gold px-2 py-1 text-gold">{clio.status} — not yet certified</p>
+                <p className="inline-flex items-center gap-2 bg-success px-2.5 py-1 notch-sm docket text-parchment"><Icon name="seal" className="h-4 w-4" /> {clio.status}</p>
                 <h3 className="mt-3 text-xl">{clio.name}</h3>
+                <p className="docket mt-1 text-mist">Issued {clio.issued}</p>
               </div>
             </div>
-            <p className="mt-5 text-mist">Clio Certification – In progress, expected {clio.expected}.</p>
-            <div className="mt-4" role="progressbar" aria-valuenow={clio.progress} aria-valuemin={0} aria-valuemax={100} aria-label="Clio certification progress">
-              <div className="h-1.5 bg-raised"><div className="h-full bg-gold" style={{ width: `${clio.progress}%` }} /></div>
-              <p className="docket mt-2 text-mist">{clio.progress}% complete</p>
-            </div>
+            <p className="mt-5 text-mist">{clio.summary}</p>
+            <a href={clio.verifyUrl} target="_blank" rel="noreferrer" className="sweep mt-4 inline-flex min-h-11 items-center gap-2 py-2 pr-3 text-gold">
+              Verify credential <Icon name="external" className="h-4 w-4" />
+            </a>
           </article>
         </Reveal>
       </div>
