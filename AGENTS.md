@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All visitor-facing copy lives in `src/content/siteContent.ts`; components only read from it. Why: the owner edits text without touching components.
+- Page sections live in `src/components/case/`, one file per section, assembled in `src/routes/index.tsx` as a single scrolling page. Why: brief asks for a one-page "case file".
+- Icons are hand-drawn inline SVGs in `src/components/case/Icons.tsx`; no icon libraries. Why: brand requirement.
+- Colours come only from the Case File tokens in `src/styles.css` (ink, deep, raised, gold, gold-soft, parchment, mist, slate, success). Why: strict palette.
+- Contact form inserts into `contact_submissions` from the browser (insert-only policy, no reads). Why: simple storage with no public read access.
+- Hero photo is auto-detected from `src/assets/farouq-photo.*` via import.meta.glob, with an SVG silhouette fallback. Why: swap by dropping a file in.

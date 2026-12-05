@@ -1,23 +1,51 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { MotionConfig } from "framer-motion";
+import { Hero } from "@/components/case/Hero";
+import { About } from "@/components/case/About";
+import { Credentials } from "@/components/case/Credentials";
+import { Experience } from "@/components/case/Experience";
+import { Exhibits } from "@/components/case/Exhibits";
+import { Testimony } from "@/components/case/Testimony";
+import { Process } from "@/components/case/Process";
+import { Contact } from "@/components/case/Contact";
+import { Footer } from "@/components/case/Footer";
+import { IndexTabs } from "@/components/case/IndexTabs";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const TITLE = "Farouq — Legal Virtual Assistant for European Law Practices";
+const DESC = "Organized. Discreet. Dependable. Remote legal and executive assistant supporting solicitors, barristers, notaries and in-house counsel across Europe.";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESC },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESC },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "/" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [{ rel: "canonical", href: "/" }],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-gold focus:px-4 focus:py-2 focus:text-ink">Skip to content</a>
+      <IndexTabs />
+      <main id="main">
+        <Hero />
+        <About />
+        <Credentials />
+        <Experience />
+        <Exhibits />
+        <Testimony />
+        <Process />
+        <Contact />
+      </main>
+      <Footer />
+    </MotionConfig>
   );
 }
