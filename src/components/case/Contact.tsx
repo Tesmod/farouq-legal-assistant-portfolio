@@ -1,8 +1,8 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { z } from "zod";
 import { motion } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
-import { contact, timezone } from "@/content/siteContent";
+import { contact } from "@/content/siteContent";
 import { Icon } from "./Icons";
 import { EASE, Reveal, Section, btnGhost, btnPrimary } from "./primitives";
 
@@ -17,18 +17,6 @@ const schema = z.object({
 });
 type Fields = z.infer<typeof schema>;
 const empty: Fields = { name: "", email: "", organization: "", country: "", support_type: "", message: "", contact_method: "Email" };
-
-function LiveClock() {
-  const [now, setNow] = useState<string>("--:--");
-  useEffect(() => {
-    const fmt = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: timezone.iana });
-    const tick = () => setNow(fmt.format(new Date()));
-    tick();
-    const id = window.setInterval(tick, 1000);
-    return () => window.clearInterval(id);
-  }, []);
-  return <span className="font-mono text-3xl tabular-nums text-gold">{now}</span>;
-}
 
 const inputCls = "w-full border-0 border-b border-slate/40 bg-transparent px-0 py-2.5 text-slate placeholder:text-slate/50 focus:border-slate focus:outline-hidden focus-visible:outline-2";
 
@@ -127,10 +115,10 @@ export function Contact() {
           )}
         </div>
         <aside className="space-y-8">
-          <div>
-            <p className="docket text-mist">My local time · {timezone.city}</p>
-            <LiveClock />
-            <p className="mt-1 text-sm text-mist">{timezone.label} · {timezone.note}</p>
+          <div className="space-y-3">
+            <p className="docket text-mist">Working week</p>
+            <p className="flex items-center gap-3 text-parchment"><Icon name="calendar" className="h-5 w-5 shrink-0 text-gold" />{contact.workingWeek}</p>
+            <p className="flex items-center gap-3 text-parchment"><Icon name="envelope" className="h-5 w-5 shrink-0 text-gold" />{contact.replyPromise}</p>
           </div>
           <ul className="space-y-1 border-t border-gold-soft">
             <li className="border-b border-gold-soft"><a href={`mailto:${contact.email}`} className="flex min-h-12 items-center gap-3 hover:text-gold"><Icon name="envelope" className="h-5 w-5 text-gold" />{contact.email}</a></li>

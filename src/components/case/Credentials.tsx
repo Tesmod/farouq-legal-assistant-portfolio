@@ -1,53 +1,63 @@
 import { credentials, services } from "@/content/siteContent";
 import { Icon } from "./Icons";
-import { PPStamp } from "./Hero";
+import { ClioStamp, MyCaseStamp, PPStamp } from "./Hero";
 import { Marginalia, Reveal, Section, Stamp, card } from "./primitives";
 
+type Cert = { name: string; status: string; issued: string; summary: string; verifyUrl: string; certificate: string };
+
+function Certificate({ cert }: { cert: Cert }) {
+  const isPdf = cert.certificate.toLowerCase().endsWith(".pdf");
+  if (!cert.certificate) {
+    return (
+      <div className="notch grid aspect-[4/3] w-full place-items-center border border-dashed border-gold-soft p-4 text-center">
+        <div>
+          <Icon name="document" className="mx-auto h-7 w-7 text-gold" />
+          <p className="docket mt-2 text-mist">Certificate</p>
+          <p className="mt-1 text-xs text-mist">[Add certificate file]</p>
+        </div>
+      </div>
+    );
+  }
+  return (
+    <a href={cert.certificate} target="_blank" rel="noreferrer" className="notch block w-full overflow-hidden border border-gold-soft bg-parchment" aria-label={`View ${cert.name} certificate`}>
+      {isPdf ? (
+        <div className="grid aspect-[4/3] place-items-center text-slate"><div className="text-center"><Icon name="document" className="mx-auto h-8 w-8" /><p className="docket mt-2">View certificate</p></div></div>
+      ) : (
+        <img src={cert.certificate} alt={`${cert.name} certificate`} loading="lazy" className="aspect-[4/3] w-full object-contain" />
+      )}
+    </a>
+  );
+}
+
 export function Credentials() {
-  const { practicePanther: pp, clio } = credentials;
+  const { practicePanther: pp, clio, myCase } = credentials;
+  const items: { cert: Cert; stamp: React.ReactNode }[] = [
+    { cert: pp, stamp: <PPStamp size={110} /> },
+    { cert: clio, stamp: <ClioStamp size={110} /> },
+    { cert: myCase, stamp: <MyCaseStamp size={110} /> },
+  ];
   return (
     <Section id="credentials" docket="FILE 02 / CREDENTIALS" tone="ink" labelledBy="cred-title">
       <Reveal><h2 id="cred-title" className="max-w-2xl text-[clamp(2rem,3vw+1rem,3.25rem)]">Certified in the tools <em className="text-gold">your practice</em> runs on.</h2></Reveal>
-      <div className="mt-12 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-        <Reveal>
-          <article className={`${card} grid h-full gap-6 bg-raised p-7 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-center`}>
-            <Stamp rotate={-3}><PPStamp size={160} /></Stamp>
-            <div className="min-w-0">
-              <p className="inline-flex items-center gap-2 bg-success px-2.5 py-1 notch-sm docket text-parchment">
-                <Icon name="seal" className="h-4 w-4" /> {pp.status}
-              </p>
-              <h3 className="mt-4 text-2xl">{pp.name}</h3>
-              <p className="docket mt-1 text-mist">Issued {pp.issued}</p>
-              <p className="mt-4 text-mist">{pp.summary}</p>
-              <a href={pp.verifyUrl} target="_blank" rel="noreferrer" className="sweep mt-4 inline-flex min-h-11 items-center gap-2 py-2 pr-3 text-gold">
-                Verify credential <Icon name="external" className="h-4 w-4" />
-              </a>
-              <Marginalia className="ml-3 hidden sm:inline">Verified.</Marginalia>
-            </div>
-          </article>
-        </Reveal>
-        <Reveal delay={0.08}>
-          <article className={`${card} h-full bg-raised p-7`}>
-            <div className="flex items-center gap-4">
-              <Stamp rotate={3}>
-                <div className="grid h-24 w-24 shrink-0 place-items-center rounded-full border-2 border-gold p-1 text-gold">
-                  <div className="grid h-full w-full place-items-center rounded-full border border-gold text-center">
-                    <span className="font-display text-base italic leading-tight">Clio<br /><span className="docket text-[9px] not-italic">Certified</span></span>
-                  </div>
-                </div>
-              </Stamp>
+      <div className="mt-12 grid gap-6">
+        {items.map(({ cert, stamp }, i) => (
+          <Reveal key={cert.name} delay={0.08 * i}>
+            <article className={`${card} grid gap-6 bg-raised p-6 sm:p-7 md:grid-cols-[auto_minmax(0,1fr)_minmax(0,16rem)] md:items-center`}>
+              <Stamp rotate={i % 2 ? 3 : -3}>{stamp}</Stamp>
               <div className="min-w-0">
-                <p className="inline-flex items-center gap-2 bg-success px-2.5 py-1 notch-sm docket text-parchment"><Icon name="seal" className="h-4 w-4" /> {clio.status}</p>
-                <h3 className="mt-3 text-xl">{clio.name}</h3>
-                <p className="docket mt-1 text-mist">Issued {clio.issued}</p>
+                <p className="inline-flex items-center gap-2 bg-success px-2.5 py-1 notch-sm docket text-parchment"><Icon name="seal" className="h-4 w-4" /> {cert.status}</p>
+                <h3 className="mt-3 text-2xl">{cert.name}</h3>
+                <p className="docket mt-1 text-mist">Issued {cert.issued}</p>
+                <p className="mt-3 text-mist">{cert.summary}</p>
+                <a href={cert.verifyUrl} target="_blank" rel="noreferrer" className="sweep mt-3 inline-flex min-h-11 items-center gap-2 py-2 pr-3 text-gold">
+                  Verify credential <Icon name="external" className="h-4 w-4" />
+                </a>
+                {i === 0 && <Marginalia className="ml-3 hidden sm:inline">Verified.</Marginalia>}
               </div>
-            </div>
-            <p className="mt-5 text-mist">{clio.summary}</p>
-            <a href={clio.verifyUrl} target="_blank" rel="noreferrer" className="sweep mt-4 inline-flex min-h-11 items-center gap-2 py-2 pr-3 text-gold">
-              Verify credential <Icon name="external" className="h-4 w-4" />
-            </a>
-          </article>
-        </Reveal>
+              <Certificate cert={cert} />
+            </article>
+          </Reveal>
+        ))}
       </div>
 
       <Reveal delay={0.1}>

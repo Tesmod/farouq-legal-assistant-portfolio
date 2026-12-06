@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { profile, timezone } from "@/content/siteContent";
+import { profile } from "@/content/siteContent";
 import { Docket, EASE, Stamp, btnGhost, btnPrimary } from "./primitives";
 import { Icon } from "./Icons";
 
@@ -21,16 +21,28 @@ export function PPStamp({ size = 132 }: { size?: number }) {
   );
 }
 
-function Overlap() {
-  // 24h bar: CET business hours (09–18 CET = 08–17 WAT) vs my hours.
-  const pct = (h: number) => `${(h / 24) * 100}%`;
+export function ClioStamp({ size = 132 }: { size?: number }) {
   return (
-    <div className="mt-2 w-full max-w-sm" aria-label="My working hours overlap almost fully with CET business hours">
-      <div className="relative h-5 border border-gold-soft">
-        <div className="absolute inset-y-0 bg-mist/30" style={{ left: pct(8), width: pct(9) }} />
-        <div className="absolute inset-y-1 bg-gold" style={{ left: pct(timezone.workStart), width: pct(timezone.workEnd - timezone.workStart) }} />
+    <div style={{ width: size, height: size }} className="grid place-items-center rounded-full border-2 border-gold bg-ink p-1.5 text-gold">
+      <div className="grid h-full w-full place-items-center rounded-full border border-gold text-center">
+        <div>
+          <p className="font-display text-xl italic leading-tight">Clio</p>
+          <p className="docket text-[9px] leading-tight">Certified</p>
+        </div>
       </div>
-      <div className="docket mt-1 flex justify-between text-[10px] text-mist"><span>00:00</span><span>CET business ▢ · My hours ■</span><span>24:00</span></div>
+    </div>
+  );
+}
+
+export function MyCaseStamp({ size = 132 }: { size?: number }) {
+  return (
+    <div style={{ width: size, height: size }} className="grid place-items-center rounded-full border-2 border-gold bg-ink p-1.5 text-gold">
+      <div className="grid h-full w-full place-items-center rounded-full border border-gold text-center">
+        <div>
+          <p className="font-display text-lg italic leading-tight">MyCase</p>
+          <p className="docket text-[9px] leading-tight">Certified</p>
+        </div>
+      </div>
     </div>
   );
 }
@@ -65,13 +77,6 @@ export function Hero() {
             <a href="#about" className={btnPrimary}>View my file <Icon name="arrow" className="h-5 w-5" /></a>
             <a href="#contact" className={btnGhost}>Get in touch</a>
           </div>
-          <div className="mt-10 flex items-start gap-3 text-sm text-mist">
-            <Icon name="globe" className="mt-1 h-5 w-5 text-gold" />
-            <div className="min-w-0 flex-1">
-              <p><span className="text-parchment">{timezone.city} ({timezone.label})</span> – {timezone.note}</p>
-              <Overlap />
-            </div>
-          </div>
         </div>
         <div className="relative mx-auto w-full max-w-sm md:max-w-none">
           <div aria-hidden="true" className="notch absolute inset-0 translate-x-4 translate-y-4 border border-gold" />
@@ -89,6 +94,7 @@ export function Hero() {
             <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/4 bg-ink/50" style={{ maskImage: "linear-gradient(to top, black, transparent)" }} />
           </div>
           <Stamp rotate={-6} className="absolute -bottom-8 -left-6 md:-left-12"><PPStamp /></Stamp>
+          <Stamp rotate={5} className="absolute -bottom-8 -right-4 md:-right-10"><ClioStamp size={112} /></Stamp>
         </div>
       </div>
     </section>

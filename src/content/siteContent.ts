@@ -21,17 +21,6 @@ export const profile = {
   photoAlt: "Portrait of Farouq, Legal Virtual Assistant",
 };
 
-/* ---------- Time zone ---------- */
-export const timezone = {
-  city: "Abuja",
-  label: "WAT, UTC+1",
-  iana: "Africa/Lagos", // used for the live clock
-  note: "0 to 1 hour from most of Europe",
-  // Working hours in your local time (24h) — drives the overlap bar.
-  workStart: 8,
-  workEnd: 18,
-};
-
 /* ---------- About ---------- */
 export const about = {
   heading: "A steady pair of hands behind your practice.",
@@ -70,6 +59,8 @@ export const credentials = {
     summary:
       "I set up and run matters, billing, time entries, client portals and automated workflows in PracticePanther.",
     verifyUrl: "#", // [REPLACE] link to your credential / badge page
+    // CERTIFICATE: put an image (jpg/png) or PDF in /public/certificates and write its path here.
+    certificate: "", // [REPLACE] e.g. "/certificates/practicepanther.jpg"
   },
   clio: {
     name: "Clio Certified",
@@ -77,10 +68,20 @@ export const credentials = {
     issued: "[REPLACE: Month Year]",
     summary: "I manage matters, calendars, documents, time entries and billing in Clio.",
     verifyUrl: "#", // [REPLACE] link to your Clio credential
+    certificate: "", // [REPLACE] e.g. "/certificates/clio.jpg"
+  },
+  myCase: {
+    name: "MyCase Certified",
+    status: "Certified" as const,
+    issued: "[REPLACE: Month Year]",
+    summary: "I run matters, calendars, documents, client communication and billing in MyCase.",
+    verifyUrl: "#", // [REPLACE] link to your MyCase credential
+    certificate: "", // [REPLACE] e.g. "/certificates/mycase.jpg"
   },
   tools: [
     "PracticePanther",
     "Clio",
+    "MyCase",
     "Microsoft 365",
     "Google Workspace",
     "Zoom",
@@ -185,6 +186,9 @@ export const contact = {
   phone: "+234 000 000 0000", // [REPLACE] phone / WhatsApp
   whatsapp: "https://wa.me/2340000000000", // [REPLACE]
   calendly: "https://calendly.com/your-link/15min", // [REPLACE]
+  // Shown where the local clock used to be — says nothing about your time zone.
+  workingWeek: "Monday to Friday, during European business hours",
+  replyPromise: "Replies within 24 hours on working days",
   availability: "Taking on 1–2 new clients from [REPLACE: Month Year].",
   supportTypes: [
     "Calendar & deadline management",
