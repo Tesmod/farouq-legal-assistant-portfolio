@@ -58,7 +58,6 @@ export const credentials = {
     issued: "[REPLACE: Month Year]",
     summary:
       "I set up and run matters, billing, time entries, client portals and automated workflows in PracticePanther.",
-    verifyUrl: "#", // [REPLACE] link to your credential / badge page
     // CERTIFICATE: put an image (jpg/png) or PDF in /public/certificates and write its path here.
     certificate: "", // [REPLACE] e.g. "/certificates/practicepanther.jpg"
   },
@@ -67,7 +66,6 @@ export const credentials = {
     status: "Certified" as const,
     issued: "[REPLACE: Month Year]",
     summary: "I manage matters, calendars, documents, time entries and billing in Clio.",
-    verifyUrl: "#", // [REPLACE] link to your Clio credential
     certificate: "", // [REPLACE] e.g. "/certificates/clio.jpg"
   },
   myCase: {
@@ -75,8 +73,14 @@ export const credentials = {
     status: "Certified" as const,
     issued: "[REPLACE: Month Year]",
     summary: "I run matters, calendars, documents, client communication and billing in MyCase.",
-    verifyUrl: "#", // [REPLACE] link to your MyCase credential
     certificate: "", // [REPLACE] e.g. "/certificates/mycase.jpg"
+  },
+  certificatePreview: {
+    label: "Certificate image",
+    formats: "JPG / PNG / PDF",
+    emptyTitle: "Certificate image slot",
+    emptyHint: "Add your certificate file to display its image here.",
+    pdfLabel: "View certificate PDF",
   },
   tools: [
     "PracticePanther",
@@ -185,7 +189,6 @@ export const contact = {
   linkedin: "https://www.linkedin.com/in/your-profile", // [REPLACE]
   phone: "+234 000 000 0000", // [REPLACE] phone / WhatsApp
   whatsapp: "https://wa.me/2340000000000", // [REPLACE]
-  calendly: "https://calendly.com/your-link/15min", // [REPLACE]
   // Shown where the local clock used to be — says nothing about your time zone.
   workingWeek: "Monday to Friday, during European business hours",
   replyPromise: "Replies within 24 hours on working days",

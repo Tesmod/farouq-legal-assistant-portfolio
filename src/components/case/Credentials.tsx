@@ -1,31 +1,57 @@
 import { credentials, services } from "@/content/siteContent";
 import { Icon } from "./Icons";
 import { ClioStamp, MyCaseStamp, PPStamp } from "./Hero";
-import { Marginalia, Reveal, Section, Stamp, card } from "./primitives";
+import { Reveal, Section, Stamp, card } from "./primitives";
 
-type Cert = { name: string; status: string; issued: string; summary: string; verifyUrl: string; certificate: string };
+type Cert = { name: string; status: string; issued: string; summary: string; certificate: string };
 
 function Certificate({ cert }: { cert: Cert }) {
   const isPdf = cert.certificate.toLowerCase().endsWith(".pdf");
-  if (!cert.certificate) {
-    return (
-      <div className="notch grid aspect-[4/3] w-full place-items-center border border-dashed border-gold-soft p-4 text-center">
-        <div>
-          <Icon name="document" className="mx-auto h-7 w-7 text-gold" />
-          <p className="docket mt-2 text-mist">Certificate</p>
-          <p className="mt-1 text-xs text-mist">[Add certificate file]</p>
-        </div>
-      </div>
-    );
-  }
+  const preview = credentials.certificatePreview;
+
   return (
-    <a href={cert.certificate} target="_blank" rel="noreferrer" className="notch block w-full overflow-hidden border border-gold-soft bg-parchment" aria-label={`View ${cert.name} certificate`}>
-      {isPdf ? (
-        <div className="grid aspect-[4/3] place-items-center text-slate"><div className="text-center"><Icon name="document" className="mx-auto h-8 w-8" /><p className="docket mt-2">View certificate</p></div></div>
+    <figure className="min-w-0 md:col-span-2 lg:col-span-1">
+      <figcaption className="docket mb-2 flex items-center justify-between gap-3 text-mist">
+        <span>{preview.label}</span>
+        <span>{preview.formats}</span>
+      </figcaption>
+      {cert.certificate ? (
+        <a
+          href={cert.certificate}
+          target="_blank"
+          rel="noreferrer"
+          className="group notch block w-full overflow-hidden border border-gold-soft bg-parchment p-2"
+          aria-label={`View ${cert.name} certificate`}
+        >
+          {isPdf ? (
+            <div className="grid aspect-[4/3] place-items-center border border-slate/20 text-slate">
+              <div className="text-center">
+                <Icon name="document" className="mx-auto h-8 w-8" />
+                <p className="docket mt-2">{preview.pdfLabel}</p>
+              </div>
+            </div>
+          ) : (
+            <img
+              src={cert.certificate}
+              alt={`${cert.name} certificate`}
+              loading="lazy"
+              decoding="async"
+              className="aspect-[4/3] w-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+            />
+          )}
+        </a>
       ) : (
-        <img src={cert.certificate} alt={`${cert.name} certificate`} loading="lazy" className="aspect-[4/3] w-full object-contain" />
+        <div className="notch aspect-[4/3] w-full bg-parchment p-2 text-slate">
+          <div className="grid h-full place-items-center border border-dashed border-slate/30 p-5 text-center">
+            <div>
+              <Icon name="document" className="mx-auto h-10 w-10 text-slate/60" />
+              <p className="docket mt-3">{preview.emptyTitle}</p>
+              <p className="mx-auto mt-2 max-w-48 text-xs leading-5 text-slate/70">{preview.emptyHint}</p>
+            </div>
+          </div>
+        </div>
       )}
-    </a>
+    </figure>
   );
 }
 
@@ -42,17 +68,13 @@ export function Credentials() {
       <div className="mt-12 grid gap-6">
         {items.map(({ cert, stamp }, i) => (
           <Reveal key={cert.name} delay={0.08 * i}>
-            <article className={`${card} grid gap-6 bg-raised p-6 sm:p-7 md:grid-cols-[auto_minmax(0,1fr)_minmax(0,16rem)] md:items-center`}>
+            <article className={`${card} grid gap-6 bg-raised p-6 sm:p-7 md:grid-cols-[auto_minmax(0,1fr)] md:items-center lg:grid-cols-[auto_minmax(0,1fr)_minmax(0,18rem)]`}>
               <Stamp rotate={i % 2 ? 3 : -3}>{stamp}</Stamp>
               <div className="min-w-0">
                 <p className="inline-flex items-center gap-2 bg-success px-2.5 py-1 notch-sm docket text-parchment"><Icon name="seal" className="h-4 w-4" /> {cert.status}</p>
                 <h3 className="mt-3 text-2xl">{cert.name}</h3>
                 <p className="docket mt-1 text-mist">Issued {cert.issued}</p>
                 <p className="mt-3 text-mist">{cert.summary}</p>
-                <a href={cert.verifyUrl} target="_blank" rel="noreferrer" className="sweep mt-3 inline-flex min-h-11 items-center gap-2 py-2 pr-3 text-gold">
-                  Verify credential <Icon name="external" className="h-4 w-4" />
-                </a>
-                {i === 0 && <Marginalia className="ml-3 hidden sm:inline">Verified.</Marginalia>}
               </div>
               <Certificate cert={cert} />
             </article>

@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
 import { contact } from "@/content/siteContent";
 import { Icon } from "./Icons";
-import { EASE, Reveal, Section, btnGhost, btnPrimary } from "./primitives";
+import { EASE, Reveal, Section, btnPrimary } from "./primitives";
 
 const schema = z.object({
   name: z.string().trim().min(1, "Please enter your name.").max(100),
@@ -125,12 +125,11 @@ export function Contact() {
             <li className="border-b border-gold-soft"><a href={contact.linkedin} target="_blank" rel="noreferrer" className="flex min-h-12 items-center gap-3 hover:text-gold"><Icon name="external" className="h-5 w-5 text-gold" />LinkedIn</a></li>
             <li className="border-b border-gold-soft"><a href={contact.whatsapp} target="_blank" rel="noreferrer" className="flex min-h-12 items-center gap-3 hover:text-gold"><Icon name="clock" className="h-5 w-5 text-gold" />{contact.phone} · WhatsApp</a></li>
           </ul>
-          <a href={contact.calendly} target="_blank" rel="noreferrer" className={btnPrimary}><Icon name="calendar" className="h-5 w-5" /> Book a 15-minute call</a>
+          <a href={mailto} className={`${btnPrimary} w-full`}><Icon name="envelope" className="h-5 w-5" /> Prefer email? Write directly</a>
           <div className="notch border border-gold-soft p-5">
             <p className="docket text-gold">Availability</p>
             <p className="mt-2 text-mist">{contact.availability}</p>
           </div>
-          <a href={mailto} className={`${btnGhost} w-full`}>Prefer email? Write directly</a>
         </aside>
       </div>
     </Section>
